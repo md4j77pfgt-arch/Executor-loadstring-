@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Loadstring</title>
+
+<style>
+body {
+    background: #101018;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 400px;
+    margin: 60px auto;
+    background: #1c1c29;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #3434ff33;
+}
+
+h1 { color: #7777ff; }
+
+button {
+    cursor: pointer;
+}
+
+.start, .copy {
+    background: #6868ff;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.emoji {
+    background: #29293b;
+    border: 2px solid #44445c;
+    border-radius: 12px;
+    padding: 15px 5px;
+    font-size: 32px;
+    transition: 0.2s;
+}
+
+.emoji:hover {
+    background: #41416b;
+    transform: scale(1.08);
+}
+
+.message {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.error { color: #ff5555; }
+.success { color: #42ff85; }
+
+.loadstring {
+    background: #101018;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    margin: 20px 0;
+    border: 1px solid #44445c;
+}
+
+.youtube {
+    display: inline-block;
+    margin-top: 25px;
+    background: #ff3333;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+#verification, #result {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="home">
+        <h1>Free Loadstring</h1>
+        <p>Hello there! Have your free loadstring.</p>
+        <p>Click below to start the verification program.</p>
+        <button class="start" onclick="startVerification()">
+            Start Verification
+        </button>
+    </div>
+
+    <div id="verification">
+        <h1>Human Verification</h1>
+        <p>Before getting your loadstring, we need to confirm you're not a robot.</p>
+        <p><b>Show us the America emoji</b></p>
+
+        <div class="grid">
+            <button class="emoji" onclick="check(false)">❤️</button>
+            <button class="emoji" onclick="check(false)">⭐️</button>
+            <button class="emoji" onclick="check(false)">😁</button>
+
+            <button class="emoji" onclick="check(false)">🚛</button>
+            <button class="emoji" onclick="check(false)">🚜</button>
+            <button class="emoji" onclick="check(false)">🍓</button>
+
+            <button class="emoji" onclick="check(false)">🚲</button>
+            <button class="emoji" onclick="check(false)">💝</button>
+            <button class="emoji" onclick="check(true)">🇺🇸</button>
+        </div>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <div id="result">
+        <h1>Verification Complete!</h1>
+        <h3 class="success">You're confirmed as a human!</h3>
+
+        <p>Here is your loadstring:</p>
+
+        <div class="loadstring" id="script">loadstring(game:HttpGet("https://pastebin.com/raw/cSfB2htN"))()</div>
+
+        <button class="copy" onclick="copyScript()">Copy Loadstring</button>
+
+        <p id="copied"></p>
+
+        <a class="youtube"
+           href="https://www.youtube.com/@Greenkid-m8m"
+           target="_blank">
+           Subscribe to my YouTube
+        </a>
+    </div>
+
+</div>
+
+<script>
+function startVerification() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("verification").style.display = "block";
+}
+
+function check(correct) {
+    const message = document.getElementById("message");
+
+    if (correct) {
+        document.getElementById("verification").style.display = "none";
+        document.getElementById("result").style.display = "block";
+    } else {
+        message.innerText = "Wrong emoji! Try again.";
+        message.className = "message error";
+    }
+}
+
+function copyScript() {
+    const script = document.getElementById("script").innerText;
+
+    navigator.clipboard.writeText(script).then(() => {
+        document.getElementById("copied").innerText = "Loadstring copied!";
+    }).catch(() => {
+        document.getElementById("copied").innerText =
+            "Copy failed. Please select and copy the text manually.";
+    });
+}
+</script>
+
+</body>
+</html>
+
